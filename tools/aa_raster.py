@@ -20,6 +20,12 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+try:
+    from PIL import features as pil_features
+    HAS_RAQM = bool(pil_features.check("raqm"))
+except Exception:
+    HAS_RAQM = False
+
 
 def open_font(spec, px):
     """spec = "path[#index][@wght]" (a .ttc takes the face index, a variable font the weight); '~' is expanded."""
@@ -28,7 +34,8 @@ def open_font(spec, px):
     path = os.path.expanduser(path)
     if not os.path.exists(path):
         raise SystemExit(f"font not found: {path}")
-    f = ImageFont.truetype(path, px, index=int(idx) if idx else 0, layout_engine=ImageFont.Layout.RAQM)
+    layout = ImageFont.Layout.RAQM if HAS_RAQM else ImageFont.Layout.BASIC
+    f = ImageFont.truetype(path, px, index=int(idx) if idx else 0, layout_engine=layout)
     if wght:
         f.set_variation_by_axes([float(wght)])
     return f
@@ -49,7 +56,8 @@ def pack(nibbles):
 def render_cell(font, ch, size, ox, oy, features=None, anchor="ls"):
     """one character drawn at (ox, oy) on a size x size L image (anchor: baseline-left by default)."""
     img = Image.new("L", size, 0)
-    ImageDraw.Draw(img).text((ox, oy), ch, font=font, fill=255, anchor=anchor, features=features)
+    kw = {"features": features} if (features and HAS_RAQM) else {}
+    ImageDraw.Draw(img).text((ox, oy), ch, font=font, fill=255, anchor=anchor, **kw)
     return img
 
 
@@ -121,9 +129,12 @@ def raster_font(spec, px, chars, tracking=0.0, gamma=1.0, tabular=True, kern_min
     base = pad + asc                           # baseline row of the canvas
     feats = ["tnum"] if tabular else None
     glyphs, adv, nat = {}, {}, {}
+    def _get_len(c, f=None):
+        return font_hi.getlength(c, features=f) if (f and HAS_RAQM) else font_hi.getlength(c)
+
     for ch in chars:
         f = feats if ch.isdigit() else None
-        nat[ch] = adv[ch] = font_hi.getlength(ch, features=f) / SS + tracking * px
+        nat[ch] = adv[ch] = _get_len(ch, f) / SS + tracking * px
     if tabular:
         digits = [c for c in chars if c.isdigit()]
         if digits:
@@ -151,14 +162,14 @@ def raster_font(spec, px, chars, tracking=0.0, gamma=1.0, tabular=True, kern_min
         glyphs[ch] = (a16, ph)
     h = max(asc + desc, bot_max)
     kern = {}
-    lens = {c: font_hi.getlength(c, features=feats) for c in chars if c != " "}
+    lens = {c: _get_len(c, feats) for c in chars if c != " "}
     for a in chars:
         for b in chars:
             if a == " " or b == " ":
                 continue
             if a.isdigit() and b.isdigit():
                 continue                       # tabular figures never kern
-            d = (font_hi.getlength(a + b, features=feats) - lens[a] - lens[b]) / SS
+            d = (_get_len(a + b, feats) - lens[a] - lens[b]) / SS
             d16 = int(round(d * 16))
             if abs(d16) >= kern_min:
                 kern[(a, b)] = max(-127, min(127, d16))
