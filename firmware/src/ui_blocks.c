@@ -128,6 +128,8 @@ static void draw_head_blocks(void)
         ne_rec(11, H_HEAD / 2 - 1, rec == 2u);
     else if (ux.quark && rec && !seq_counting())      /* (Skiff Q2) QUARK: a red nucleus */
         qk_rec(11, H_HEAD / 2 - 1, rec == 2u);
+    else if (ux.xcore && rec && !seq_counting())      /* (X-CORE) cockpit tactical REC lamp */
+        xc_rec_lamp(11, H_HEAD / 2 - 1, rec == 2u);
     else
         cv_icon_mid(4, H_HEAD / 2, 16, id, ic, T_BG);
     if (ux.crypt)                                     /* .. and the castle wall's crenels along the header's foot */
@@ -137,6 +139,8 @@ static void draw_head_blocks(void)
         ne_rule(H_HEAD - 2, 0);
     if (ux.quark)                                     /* (Skiff Q2) QUARK: a dotted rule */
         qk_rule(H_HEAD - 2);
+    if (ux.xcore)                                     /* (X-CORE) tactical cockpit panel rule */
+        xc_rule(H_HEAD - 2);
     GFX_HOOK_ALIGN(0, 0, 0, H_HEAD, AL_V, "header text on its middle");
     cv_text(HB_POS_X, HEAD_MY, &AF_M, pos, song.playing ? T_TEXT : T_MID);
     GFX_HOOK_ALIGN(0, 0, 0, H_HEAD, AL_V, "header text on its middle");
@@ -251,6 +255,8 @@ static void draw_column_blocks(uint32_t c, const char *label, const char *val, c
         cv_rect(0, 0, COL_W, COL_H, fill);
         if (!hot)
             qk_corners(0, 0, COL_W, COL_H, T_DIM, 5);
+    } else if (ux.xcore) {                            /* (X-CORE) avionics module frame */
+        xc_card_frame(0, 0, COL_W, COL_H, fill, hot);
     } else if (!ux.crypt)
         cv_rect(0, 0, COL_W, COL_H, fill);
     else if (hot) {                                   /* (Skiff C3) CRYPT: the hot card lit, a frame inside it; */
@@ -325,6 +331,8 @@ static void draw_column_blocks(uint32_t c, const char *label, const char *val, c
     else if (ratio >= 0 && ux.crypt)                  /* (Skiff C3) CRYPT: a sword, the blade as long as the value */
         cr_sword(3, COL_H - 6, COL_W - 6, ratio, hot ? T_INK : vc == T_DIM ? T_DIM : T_TRK(tk), hot ? T_INK : CR_GOLD,
                  hot ? T_INK : T_MID, hot ? T_THEME : T_LINE);
+    else if (ratio >= 0 && ux.xcore)                  /* (X-CORE) physical segmented LED meter */
+        xc_segments(BK_L, COL_H - 6, COL_W - BK_L - BK_R, ratio, hot, vc == T_DIM ? T_DIM : T_TRK(tk));
     else if (ratio >= 0) {
         int32_t fx = ratio * COL_W / 1000;
         cv_rect(0, COL_H - BK_GH, fx < 3 ? 3 : fx, BK_GH, hot ? T_INK : vc == T_DIM ? T_DIM : T_TRK(tk));

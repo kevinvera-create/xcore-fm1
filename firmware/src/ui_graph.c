@@ -10,6 +10,7 @@
 #include "ui_crypt.c"                                 /* (Skiff C3) THEME CRYPT's stone, frames and sprites */
 #include "ui_neon.c"                                  /* (Skiff N3) THEME NEON's glass, dusk, neon and sprites */
 #include "ui_quark.c"                                 /* (Skiff Q2) THEME QUARK's cells, nuclei, tracks, the hazard sign */
+#include "ui_xcore.c"                                 /* (X-CORE) retrofuturistic cockpit theme widgets */
 #define PANEL_X0 10                                  /* the graphs' inner area: x 10..230 */
 #define PANEL_W 220
 #define GOY 11                                       /* graphs drawn on a 100 px scale sit at y 11..111 */
@@ -2682,6 +2683,8 @@ static void graph_scope(uint16_t c)
             qk_detector(120, cy);
         else if (ux.crypt)
             cr_creatures();
+        else if (ux.xcore)
+            xc_radar_hud(scd.lv);
         else
             sk_sea();
         return;

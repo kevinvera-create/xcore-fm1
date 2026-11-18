@@ -129,6 +129,7 @@ static struct {
                                   * own widgets (design/mock_neon.py) */
     uint8_t quark;               /* (Skiff) THEME QUARK: Skiff's font, its own widgets (design/mock_quark.py) */
     uint8_t skiff;               /* (2.5) THEME SKIFF: its scope the logo's sea (ui_graph.c sk_sea) */
+    uint8_t xcore;               /* (X-CORE) retrofuturistic cockpit theme widgets */
     uint32_t gen;                /* bumped by palette_set (the text ramps follow) */
 } ux;
 /* The look (Skiff, DESIGN.md: BLOCKS; U2: the only one, FLAT and LINE retired): SURF tiles with square corners on the
@@ -181,6 +182,7 @@ static void palette_set(uint32_t i)
     ux.neon = i == UI_NEON_INDEX;
     ux.quark = i == UI_QUARK_INDEX;
     ux.skiff = i == UI_SKIFF_INDEX;
+    ux.xcore = i == UI_SKIFF_INDEX;              /* (X-CORE) cockpit theme on default */
     uf.f = UF_FACE[ux.crypt || ux.neon];         /* (CRYPT, NEON: the pixel faces) */
     uf.cap = UF_CAP[ux.crypt || ux.neon];
     ux.bg = p->bg; ux.surf = p->surf; ux.text = p->text; ux.theme = p->theme;

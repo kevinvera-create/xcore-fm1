@@ -75,7 +75,9 @@ static void graph_tracks(void)
                                                        * violet), the others asphalt, the lane's paint between them */
             uint16_t st[2] = {col, ux_mix(col, NE_VIOLET, 70)};
             ne_hgrad(3, y, 234, h, st, 2);
-        } else
+        } else if (ux.xcore)                          /* (X-CORE) cockpit telemetry channel */
+            xc_home_lane(3, y, 234, h, lane, sel, col);
+        else
             cv_rect(3, y, 234, h, lane);
         if (ux.quark && sel) {                        /* (Skiff Q3) QUARK: the beam's walls lit; the others two rails */
             cv_rect(3, y, 234, 1, col);
@@ -130,6 +132,8 @@ static void graph_tracks(void)
                     cr_ch(x + 1, base, &AF_S, '-', on);
                 else
                     cr_ch(x + 2, base, &AF_S, '.', sel ? off : T_DIM);
+            } else if (ux.xcore) {                    /* (X-CORE) physical LED step display */
+                xc_step_led(x, cy, HL_CELL_W, ch, st, on, off, sel);
             } else if (ux.neon && !sel && (step_on(st) || st->hit)) {   /* (Skiff N3) NEON: a lit */
                 cv_rect(x - 1, cy - 1, HL_CELL_W + 2, ch + 2, ux_mix(on, lane, 65));      /* tube: its glow, its hot top */
                 cv_rect(x, cy, HL_CELL_W, ch, on);
@@ -144,7 +148,9 @@ static void graph_tracks(void)
                     cv_rect(x, cy + ch / 4, HL_CELL_W, ch / 2, on);
             }
             if (song.playing && i == play && t->seq_idx / 16u * 16u == first) {   /* the step playing: a line before it */
-                if (ux.neon)                          /* ((Skiff N3) NEON: a laser, its glow) */
+                if (ux.xcore)                         /* (X-CORE) tactical vector sweep */
+                    xc_playhead(x, y, h, sel);
+                else if (ux.neon)                     /* ((Skiff N3) NEON: a laser, its glow) */
                     cv_rect(x - 3, y + 2, 3, h - 4, ux_mix(T_ACCENT, lane, 60));
                 if (ux.quark) {                       /* ((Skiff Q3) QUARK: the beam line, dotted gold; on the selected
                                                        * lane a collision) */

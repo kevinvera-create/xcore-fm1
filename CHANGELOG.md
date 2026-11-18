@@ -1,5 +1,25 @@
 # X-CORE — Registro de Modificaciones (Changelog)
 
+## [Fase 4] - 2026-11-18: X-CORE Visual System — Interfaz Retrofuturista de Cabina Espacial
+
+### Añadido
+- **Módulo de interfaz gráfica `firmware/src/ui_xcore.c`**:
+  - `xc_rule`: Regla táctica de calibración milimétrica con marcas espaciadas a 8 y 24 px para separación de zonas sin consumo vertical.
+  - `xc_card_frame`: Chasis de módulo de rack de aviónica con biseles reforzados, micro-remaches en las 4 esquinas e indicador activo `hot`.
+  - `xc_segments`: Barra de medición física segmentada estilo LED retro (3 px por segmento, 1 px de ranura) en sustitución de barras continuas.
+  - `xc_rec_lamp`: Lámpara de baliza de advertencia táctica en la cabecera durante grabación (`REC`).
+  - `xc_home_lane`: Marco de rack de telemetría de 6 pistas en la pantalla `HOME` con biseles a 45°.
+  - `xc_step_led`: Indicadores de paso físico con núcleo iluminado y puente de pulso (`tie`).
+  - `xc_playhead`: Indicador de barrido de vector táctico.
+  - `xc_radar_hud`: Monitor de osciloscopio y telemetría de 6 canales con retícula de radar y marcas de nivel en dB, respetando estrictamente los límites del canvas gráfico (`y=76..214`).
+- **Integración nativa en el motor de renderizado (`firmware/src/gfx.c`, `ui_blocks.c`, `ui_graph.c`, `ui_home.c`, `ui_draw.c`)**:
+  - Activación transparente en la paleta por defecto (`UI_SKIFF_INDEX` = 0) manteniendo exactamente el número de paletas (`NPALETTES == 6u`) sin romper invariantes de pruebas de fábrica.
+- **Validación rigurosa de diseño y linter de maquetación (`tests/ui_render.c`)**:
+  - Port de pruebas nativas en Windows (`tests/hostsim.c` con stubs condicionales).
+  - 270 pantallas inspeccionadas en 6 paletas: **0 hallazgos de linter**, **0 desbordamientos**, **0 errores de contraste**, **0 desalineaciones** sobre 2,178,841 mediciones en resolución real (240x240 px).
+  - Generación de capturas PNG nativas en `build/ui_test_out/SKIFF/`.
+- **Documentación de arquitectura visual**: `docs/X-CORE_VISUAL_SYSTEM.md`.
+
 ## [Fase 2] - 2026-11-18: X-CORE Sound System — Biblioteca de Instrumentos Original
 
 ### Añadido

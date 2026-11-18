@@ -12,7 +12,15 @@
  * with live recording into DIR (mix + solos), checks, and the cost against one track. */
 #include <stdio.h>
 #include <unistd.h>
+#ifdef _WIN32
+#define WIFEXITED(st) 1
+#define WEXITSTATUS(st) 0
+static inline pid_t waitpid(pid_t pid, int *status, int options) { (void)pid; (void)status; (void)options; return 0; }
+static inline pid_t fork(void) { return -1; }
+static inline int pipe(int fildes[2]) { (void)fildes; return -1; }
+#else
 #include <sys/wait.h>
+#endif
 #include <time.h>
 #include <math.h>
 #include <stdint.h>

@@ -642,6 +642,8 @@ static void draw_foot(void)
             ne_rule(0, 1);
         if (ux.quark)
             qk_rule(0);
+        if (ux.xcore)
+            xc_rule(0);
         cv_key_row(8, 232, ly - KC_TY, kh, 3, 7u, T_BG);
         cv_blit(0, foot_y());
         return;
@@ -693,6 +695,8 @@ static void draw_foot(void)
         ne_rule(0, 1);
     if (ux.quark)                                      /* (Skiff Q2) QUARK: a dotted rule */
         qk_rule(0);
+    if (ux.xcore)                                      /* (X-CORE) cockpit rule */
+        xc_rule(0);
     if (ui.ml.on && !act_cols()) {                    /* ((1.3) MIDI LEARN: what is picked and its CC, OCT+ DONE at the
                                                        * right, for the whole line (midi_learn.c ml_line) */
         char ln[24];
