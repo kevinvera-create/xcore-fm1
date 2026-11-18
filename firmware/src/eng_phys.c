@@ -237,6 +237,13 @@ static const preset_t PHYS_PRESETS[] = {
     {"HARPSICHORD", {PM_STRING, 44, 112, 76, 10, 127, 0, 24}, {0, 100, 127, 50}, 0, 0, FX(0, 10, 10, 60), TAG(PT_KEYS)},
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"UPRIGHT", {PM_STRING, 60, 60, 90, 20, 127, 0, 60}, {0, 100, 127, 40}, 0, 1, FX(20, 0, 5, 20), TAG(PT_BASS)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-RESONTR: metallic plucked string; PM_STRING, high BRIGHT+ACC for razor-sharp attack,
+     * moderate DAMP, wide plate reverb — evokes the SNES resonator guitar/synth lead */
+    {"X-RESONTR", {PM_STRING, 60, 90, 72, 30, 110,  0, 20}, {0, 100, 127, 60}, 0, 0, FX( 5, 15, 25, 40), TAG(PT_PLUCK)},
+    /* X-COIL: bowed metal plate; PM_MODAL, peak BRIGHT+DAMP+BOW combination for a sustained
+     * metallic drone — heavy reverb turns it into a cinematic X-CORE atmosphere */
+    {"X-COIL",    {PM_MODAL,  98, 80, 100, 15, 90, 85,  0}, {55, 90, 127, 90}, 0, 0, FX( 0, 50, 20, 70), TAG(PT_FX)},
 };
 
 static const engine_t ENG_PHYS = {

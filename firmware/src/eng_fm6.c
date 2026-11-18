@@ -402,6 +402,15 @@ static const preset_t FM6_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"PICK BASS", {0, 2, 12, 0, 16, 2, 0, 7}, {0, 0, 127, 0}, 0, 1, FX(0, 0, 5, 10), TAG(PT_BASS)},
     {"GROWL BASS", {0, 5, 8, 0, 20, 0, 8, 3}, {0, 0, 127, 0}, 20, 1, FX(30, 0, 5, 5), MORE({P_LD_FLT, 36}, {P_LRATE, 80}, {P_DTYPE, 2}), TAG(PT_BASS)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-ARMORED: metallic FM lead; ALGO=0 stack, FB=5 high, PATCH=3 (DX EP bright), MOD_ENV+25 for attack edge */
+    {"X-ARMORED", {0, 5, 20,  2, 25,  3,  0, 3}, {0, 0, 127, 0}, 25, 1, FX( 5, 15, 45, 25),                      TAG(PT_LEAD)},
+    /* X-MAVRICK: punchy FM bass; FB=6, PATCH=2 (sine stack), tight envelope */
+    {"X-MAVRICK", {0, 6, 10,  0, 18,  0,  0, 2}, {0, 0, 127, 0},  0, 1, FX( 0,  0, 10, 10),                      TAG(PT_BASS)},
+    /* X-CRYSTAL: bell arpeggio; no feedback, MOD_ENV=-15 negative (bright inharmonic peak), wide detune+chorus */
+    {"X-CRYSTAL", {0, 0, 10,  2, -15, 1, 20, 1}, {0, 0, 127, 0},  0, 0, FX( 0, 15, 35, 65),                      TAG(PT_KEYS)},
+    /* X-CAPSULE: lush FM pad; FB=2 mild, PATCH=4 (Fender-style), heavy chorus+reverb */
+    {"X-CAPSULE", {0, 2, 18,  0,  5,  0, 35, 4}, {0, 0, 127, 0},  0, 0, FX( 0, 65, 25, 75),                      TAG(PT_PAD)},
 };
 
 static const engine_t ENG_FM6 = {

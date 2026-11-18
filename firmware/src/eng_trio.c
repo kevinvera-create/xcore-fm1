@@ -356,6 +356,15 @@ static const preset_t TRIO_PRESETS[] = {
     {"COLLIDER", {13, 0, 23, 9, 2, 60, 50, 64}, {0, 70, 0, 55}, 0, 0, FX(8, 10, 50, 50), MORE({P_ED_PIT, 36}), TAG(PT_FX)},
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"DIRTY BASS", {1, -12, 0, 8, 1, 62, 85, 30}, {0, 50, 50, 20}, 35, 1, FX(72, 0, 5, 5), MORE({P_DTYPE, 1}, {P_DTONE, -10}), TAG(PT_BASS)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-STRIKER: sync lead; WAVE=9 (sync variation), DETUNE=2, ENV→FILTER+20 for resonant sweep */
+    {"X-STRIKER", {9,   9,   0, 2, 0, 90, 32, 64}, {2,  72, 108, 42}, 20, 1, FX( 5, 12, 50, 28), MORE({P_GLIDE, 20}),                       TAG(PT_LEAD)},
+    /* X-PLASMA: ring-mod bass; WAVE=13 (ring), MODE=1, heavy distortion via DTYPE */
+    {"X-PLASMA",  {13,  0,  19, 7, 1, 60, 70, 64}, {0,  50,  50, 20}, 35, 1, FX(60,  0,  5,  8), MORE({P_DTYPE, 1}, {P_DTONE, -15}),         TAG(PT_BASS)},
+    /* X-NEUTRN: arp/pluck; WAVE=1 (SQR), PITCH2=+12 octave, wide delay for running patterns */
+    {"X-NEUTRN",  {1,  12,   0, 6, 0, 68, 30, 40}, {0,  60,   0, 42}, 40, 0, FX( 0, 20, 65, 22),                                             TAG(PT_PLUCK)},
+    /* X-VOID: lush detuned pad; WAVE=4 (PWM), PITCH2/3 spread ±7 semi, slow LFO shimmer */
+    {"X-VOID",    {4,   7,  -7, 10, 0, 65, 20, 56}, {65, 90, 118, 90},  8, 0, FX( 0, 90, 15, 80), MORE({P_LRATE, 48}),                       TAG(PT_PAD)},
 };
 
 static const engine_t ENG_TRIO = {

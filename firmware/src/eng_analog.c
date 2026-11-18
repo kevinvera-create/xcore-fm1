@@ -206,6 +206,13 @@ static const preset_t ANALOG_PRESETS[] = {
     /* (1.3) WAVE SYNC: the envelope sweeps the synced saw (ENV DEST SHAPE); SUB: a saw on its square an octave down */
     {"HARD SYNC", {5, 36, 96, 0, 88, 24, 12, 64}, {2, 70, 96, 40}, 16, 1, FX(0, 15, 40, 30), MORE({P_ED_SHP, 44}, {P_GLIDE, 20}), TAG(PT_LEAD)},
     {"SUB SAW", {6, 0, 80, 0, 70, 22, 6, 64}, {0, 60, 110, 22}, 20, 1, FX(0, 0, 5, 10), TAG(PT_BASS)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    {"X-BUSTER", {5, 42, 110, 0, 105, 35, 24, 64}, {2, 70, 105, 35}, 22, 1, FX(18, 20, 45, 25), MORE({P_ED_SHP, 40}, {P_GLIDE, 16}), TAG(PT_LEAD)},
+    {"X-SUBDRIVE", {6, 0, 90, 0, 65, 28, 90, 64}, {0, 58, 100, 25}, 32, 1, FX(35, 0, 5, 5), TAG(PT_BASS)},
+    {"X-DASH", {1, 8, 64, 0, 52, 55, 0, 64}, {0, 48, 30, 20}, 50, 1, FX(8, 0, 15, 10), TAG(PT_BASS)},
+    {"X-MATRIX", {0, 15, 64, 0, 35, 60, 0, 64}, {0, 52, 0, 40}, 58, 0, FX(0, 25, 55, 30), TAG(PT_PLUCK)},
+    {"X-HIGHWAY", {4, 14, 64, 0, 78, 22, 0, 48}, {55, 85, 115, 80}, 10, 0, FX(0, 75, 30, 65), MORE({P_LD_SHP, 25}, {P_LRATE, 65}), TAG(PT_PAD)},
+    {"X-LASER", {0, 0, 64, 20, 95, 70, 0, 64}, {0, 60, 0, 30}, 60, 1, FX(15, 0, 30, 25), MORE({P_ED_PIT, 63}), TAG(PT_FX)},
 };
 
 static const engine_t ENG_ANALOG = {

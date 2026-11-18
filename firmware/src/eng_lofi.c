@@ -216,6 +216,15 @@ static const preset_t LOFI_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"TRI BASS", {0, 1, 64, 0, 0, 0, 0, 100}, {0, 60, 90, 20}, 0, 1, FX(0, 0, 5, 5), TAG(PT_BASS)},
     {"CHIP BELL", {2, 0, 20, 0, 30, 0, 0, 110}, {0, 70, 0, 50}, 0, 0, FX(0, 0, 40, 40), TAG(PT_PLUCK)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-MEGAMAN: CHIP=0 (NES pulse), DUTY 32=25% square, mild vibrato — classic Mega Man lead tone */
+    {"X-MEGAMAN", {0, 0, 32, 0, 0, 10, 0, 127}, {0, 55,  95, 25}, 0, 1, FX( 0, 0, 40, 15), TAG(PT_LEAD)},
+    /* X-CAPCOM: CHIP=0, WAVE=1 (triangle), no crush — deep triangle bass like SNES sub channels */
+    {"X-CAPCOM",  {0, 1, 64, 0, 0,  0, 0, 100}, {0, 50,  80, 20}, 0, 1, FX( 0, 0,  8,  5), TAG(PT_BASS)},
+    /* X-SIGMA: CHIP=4 (step wave), DCY crush staircase decay — arpeggio with bit-stepped envelope */
+    {"X-SIGMA",   {4, 0, 40, 40, 0, 5, 0, 127}, {0, 60, 127, 50}, 0, 0, FX( 0, 0, 45, 20), TAG(PT_PLUCK)},
+    /* X-ZAPPER: CHIP=2 (noise), fast ENV pitch sweep (+63 semi) — digital shot / buster SFX */
+    {"X-ZAPPER",  {2, 0, 90,  0, 50, 0, 0, 120},{0, 70,   0, 30}, 0, 1, FX( 5, 0, 20, 15), MORE({P_ED_PIT, 63}), TAG(PT_FX)},
 };
 
 static const engine_t ENG_LOFI = {

@@ -305,6 +305,15 @@ static const preset_t PHASE_PRESETS[] = {
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"PD BASS", {0, 0, 50, 80, 4, 0, 60, 0}, {0, 60, 60, 25}, 0, 1, FX(5, 0, 5, 10), TAG(PT_BASS)},
     {"SOFT KEYS", {3, 0, 30, 60, 6, 0, 0, 0}, {0, 85, 30, 60}, 0, 0, FX(0, 40, 20, 40), TAG(PT_KEYS)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-WARP: aggressive PD lead; ENV-driven DCW sweep gives it a biting metallic attack */
+    {"X-WARP",   {5, 0, 75, 100, 3, 0, 0, 0},   {2,  68, 110, 40}, 0, 1, FX(10, 15, 50, 20), TAG(PT_LEAD)},
+    /* X-RIPPLE: pluck/arpeggio; fast resonant DCW stab, wide delay for echoing runs */
+    {"X-RIPPLE", {6, 0, 90,  60, 2, 0, 0, 0},   {0,  55,   0, 45}, 0, 0, FX( 0, 10, 60, 30), TAG(PT_PLUCK)},
+    /* X-ETHER: lush stereo pad; SUB and FOLD add low-end warmth and harmonic shimmer */
+    {"X-ETHER",  {3, 4, 55,  30, 8, 0, 55, 25}, {60, 90, 115, 85}, 0, 0, FX( 0, 80, 20, 70), TAG(PT_PAD)},
+    /* X-CHARGE: FX impact; heavy FOLD distortion, pitched ENV for a power-up sweep feel */
+    {"X-CHARGE", {4, 7, 80,  70, 5, 0, 0, 80},  {0,  65,   0, 35}, 0, 0, FX(20,  5, 40, 30), TAG(PT_FX)},
 };
 
 static const engine_t ENG_PHASE = {

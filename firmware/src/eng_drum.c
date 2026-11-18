@@ -480,6 +480,11 @@ static const preset_t DRUM_PRESETS[] = {
     {"DEEP DRUMS", {DK_DEEP, 64, 64, 64, 64, 100, 0, 0}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 28), TAG(PT_DRUM)},
     {"SNAP KIT", {DK_TIGHT, 64, 64, 56, 64, 100, 0, 16}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 8), TAG(PT_DRUM)},
     {"PERC KIT", {DK_PERC, 64, 64, 64, 64, 100, 0, 0}, {0, 100, 127, 100}, 0, 0, FX(0, 0, 0, 24), TAG(PT_DRUM)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-ELECTRO: punchy electronic kit — KIT=7 (ELECTRO), tight snap, mild reverb tail */
+    {"X-ELECTRO", {7, 68, 80, 55, 85, 110, 0, 20}, {0, 100, 127, 100}, 0, 0, FX(10, 0, 0, 25), TAG(PT_DRUM)},
+    /* X-MEGA: SNES-style bright kit — KIT=4 (NEON), high pitch, defined snap, short room */
+    {"X-MEGA",    {4, 72, 90, 50, 95, 110, 0, 15}, {0, 100, 127, 100}, 0, 0, FX( 0, 0, 10, 30), TAG(PT_DRUM)},
 };
 
 static const engine_t ENG_DRUM = {

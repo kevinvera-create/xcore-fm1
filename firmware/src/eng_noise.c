@@ -269,6 +269,13 @@ static const preset_t NOISE_PRESETS[] = {
     {"PLASMA", {NZ_META, 0, 90, 90, 100, 40, 80, 0}, {60, 90, 110, 90}, 0, 0, FX(0, 30, 30, 80), MORE({P_LRATE, 56}, {P_LD_FLT, 18}), TAG(PT_FX)},
     /* (Skiff phase 9) more for every engine: basses, kits */
     {"OCEAN", {NZ_ANLG, 50, 60, 20, 0, 0, 40, 0}, {100, 90, 120, 110}, 0, 0, FX(0, 30, 10, 90), MORE({P_LRATE, 20}, {P_LD_FLT, 40}, {P_LWAVE, 1}), TAG(PT_FX)},
+    /* X-CORE Sound System (Mega Man X / SNES 16-bit inspired) */
+    /* X-SHOT: LFSR pitched noise, instant attack, full keytrk — classic 8-bit laser shot */
+    {"X-SHOT",   {NZ_LFSR,   0, 127,  0, 127, 120,  0, 90}, {0, 65,   0, 25}, 0, 0, FX( 0,  0, 10, 15),                     TAG(PT_FX)},
+    /* X-STATIC: META noise burst with moderate density and mild chorus — digital static / shield hit */
+    {"X-STATIC", {NZ_META,   0,  95, 50, 100,  60, 20,  0}, {0, 72,  40, 55}, 0, 0, FX( 0, 15, 20, 40),                     TAG(PT_FX)},
+    /* X-BOOST: analog noise with ENV pitch sweep (+50 semi) and long release — power-up / charge sound */
+    {"X-BOOST",  {NZ_ANLG,  80,  60, 50,  90,   0, 60,  0}, {0, 85,   0, 70}, 0, 0, FX( 0, 25, 35, 55), MORE({P_ED_PIT, 50}), TAG(PT_FX)},
 };
 
 static const engine_t ENG_NOISE = {
