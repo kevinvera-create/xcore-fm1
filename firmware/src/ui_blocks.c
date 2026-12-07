@@ -331,11 +331,12 @@ static void draw_column_blocks(uint32_t c, const char *label, const char *val, c
     else if (ratio >= 0 && ux.crypt)                  /* (Skiff C3) CRYPT: a sword, the blade as long as the value */
         cr_sword(3, COL_H - 6, COL_W - 6, ratio, hot ? T_INK : vc == T_DIM ? T_DIM : T_TRK(tk), hot ? T_INK : CR_GOLD,
                  hot ? T_INK : T_MID, hot ? T_THEME : T_LINE);
-    else if (ratio >= 0 && ux.xcore)                  /* (X-CORE) physical segmented LED meter */
-        xc_segments(BK_L, COL_H - 6, COL_W - BK_L - BK_R, ratio, hot, vc == T_DIM ? T_DIM : T_TRK(tk));
     else if (ratio >= 0) {
         int32_t fx = ratio * COL_W / 1000;
-        cv_rect(0, COL_H - BK_GH, fx < 3 ? 3 : fx, BK_GH, hot ? T_INK : vc == T_DIM ? T_DIM : T_TRK(tk));
+        uint16_t gc = hot ? T_INK : vc == T_DIM ? T_DIM : T_TRK(tk);
+        cv_rect(0, COL_H - BK_GH, fx < 3 ? 3 : fx, BK_GH, gc);
+        if (ux.xcore)
+            xc_segments(0, COL_H - BK_GH, COL_W, ratio, hot, gc);
     }
     cv_blit((uint32_t)CARD_X(c), Y_LABEL);
 }

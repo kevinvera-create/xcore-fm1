@@ -425,6 +425,29 @@ static int test_keys(void)
 }
 
 /* -------------------------------------------------------------- 6. idle --- */
+#ifdef _WIN32
+static void idle_win_reset(uint32_t mask)
+{
+    memset(eng_mem, 0, sizeof eng_mem);
+    memset(eng_lite, 0, sizeof eng_lite);
+    memset(dly_buf, 0, sizeof dly_buf);
+    memset(cho_buf, 0, sizeof cho_buf);
+    memset(rev_comb, 0, sizeof rev_comb);
+    memset(rev_ap, 0, sizeof rev_ap);
+    memset(&fx, 0, sizeof fx);
+    memset(&hl, 0, sizeof hl);
+    memset(ins, 0, sizeof ins);
+    memset(&motion, 0, sizeof motion);
+    memset(&song, 0, sizeof song);
+    lim_env = LIM_T;
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    vage = 0;
+    rng_state = 0x1234567u;
+    song_setup();
+    kb_mask = perf_mask = mask;
+    fm1_in.buttons = mask;
+}
+#endif
 static int test_idle(void)
 {
     static int32_t a_l[NT], a_r[NT];
@@ -432,6 +455,7 @@ static int test_idle(void)
     int bad = 0, fd[2];
     pid_t pid;
     song_setup();
+#ifndef _WIN32
     if (pipe(fd) || (pid = fork()) < 0)
         return check("idle: fork", 0);
     if (!pid) {                                     /* the same state, FX held the whole time, no key */
@@ -452,6 +476,16 @@ static int test_idle(void)
         waitpid(pid, 0, 0);
         diff = got != 6u * FS;
     }
+#else
+    idle_win_reset(0);
+    song_render(3u * FS, 0);
+    memcpy(a_l, song_l, 3u * FS * 4u);
+    memcpy(a_r, song_r, 3u * FS * 4u);
+    idle_win_reset(1u << 3);
+    song_render(3u * FS, 0);
+    kb_mask = perf_mask = 0;
+    fm1_in.buttons = 0;
+#endif
     for (t = 0; t < 3u * FS; t++)
         diff += a_l[t] != song_l[t] || a_r[t] != song_r[t];
     bad += check("idle (FX held, no key): the song bit for bit as without the layer", !diff);

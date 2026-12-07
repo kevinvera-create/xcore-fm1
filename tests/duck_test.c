@@ -28,11 +28,21 @@ static int32_t out_on[NB * CTL], out_off[NB * CTL];
 static int32_t gain[NB];                           /* T1's gain at each block's end, Q15 */
 static uint8_t step_at[NB];                        /* the step T4 (or T2) plays at each block's end */
 
+static uint32_t last_src, last_amt;
 /* T1 a saw note held, ducked by `src` at DEPTH amt; T4 kicks on the beats, hats on the 1/16s, silent; T2 (silent)
  * notes on steps 1 and 9 */
 static void setup(uint32_t src, uint32_t amt)
 {
     uint32_t i;
+    last_src = src; last_amt = amt;
+    memset(dly_buf, 0, sizeof dly_buf);
+    memset(cho_buf, 0, sizeof cho_buf);
+    memset(rev_comb, 0, sizeof rev_comb);
+    memset(rev_ap, 0, sizeof rev_ap);
+    memset(&fx, 0, sizeof fx);
+    lim_env = LIM_T;
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    vage = 0;
     memset(trk, 0, sizeof trk);
     memset(&motion, 0, sizeof motion);
     memset(duck, 0, sizeof duck);
@@ -77,6 +87,7 @@ static void render(int32_t *o, uint32_t k)
 /* the same state rendered without ducking (BY OFF), in a fork, into out_off */
 static int render_off(uint32_t k)
 {
+#ifndef _WIN32
     int fd[2];
     pid_t pid;
     size_t got = 0;
@@ -96,6 +107,18 @@ static int render_off(uint32_t k)
         waitpid(pid, 0, 0);
     }
     return got == sizeof out_off;
+#else
+    uint32_t s = last_src, a = last_amt;
+    int mute3 = trk[3].p[P_MUTE];
+    uint32_t saved_rng = rng_state;
+    trk[0].p[P_DKSRC] = 0;
+    rng_state = saved_rng;
+    render(out_off, k);
+    setup(s, a);
+    if (mute3) trk[3].p[P_MUTE] = 1;
+    rng_state = saved_rng;
+    return 1;
+#endif
 }
 static double rms(const int32_t *x, uint32_t a)    /* 2 ms from sample a */
 {

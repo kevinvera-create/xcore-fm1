@@ -5248,6 +5248,17 @@ static uint64_t scr_session(uint32_t setting, uint32_t *flags)
     int32_t o[2u * CTL];
     uint64_t h = 1469598103934665603ull, e = 0;
     uint32_t f, b, i, off = 0;
+    memset(dly_buf, 0, sizeof dly_buf);
+    memset(cho_buf, 0, sizeof cho_buf);
+    memset(rev_comb, 0, sizeof rev_comb);
+    memset(rev_ap, 0, sizeof rev_ap);
+    memset(&fx, 0, sizeof fx);
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    lim_env = LIM_T;
+    rng_state = 0x1234567u;
+    vage = 0;
+    memset(trk, 0, sizeof trk);
+    host_tracks_init();
     ui_power_on();
     scr_put(setting);
     song.master_q12 = 4096;
@@ -5272,6 +5283,7 @@ static uint64_t scr_session(uint32_t setting, uint32_t *flags)
 }
 static uint64_t scr_session_fork(uint32_t setting, uint32_t *flags)   /* from the same state each time */
 {
+#ifndef _WIN32
     int fd[2];
     uint64_t r[2] = {0, 0};
     pid_t p;
@@ -5291,6 +5303,10 @@ static uint64_t scr_session_fork(uint32_t setting, uint32_t *flags)   /* from th
     waitpid(p, 0, 0);
     *flags = (uint32_t)r[1];
     return r[0];
+#else
+    ui_power_on();
+    return scr_session(setting, flags);
+#endif
 }
 static int test_screen_off(void)
 {

@@ -622,9 +622,21 @@ static int32_t blocks_peak(uint32_t nb)          /* nb blocks of the mix, its pe
 /* part 1 on the DRUM engine's first kit, nothing sounding (host_tracks_init keeps the voices) */
 static void kit_fresh(void)
 {
+    memset(trk, 0, sizeof trk);
     host_tracks_init();
-    memset(trk[0].v, 0, sizeof trk[0].v);
     memset(eng_mem, 0, sizeof eng_mem);   /* (the parts' shared engine area: engines.c) */
+    memset(dly_buf, 0, sizeof dly_buf);
+    memset(cho_buf, 0, sizeof cho_buf);
+    memset(rev_comb, 0, sizeof rev_comb);
+    memset(rev_ap, 0, sizeof rev_ap);
+    memset(&fx, 0, sizeof fx);
+    memset(&hl, 0, sizeof hl);
+    memset(ins, 0, sizeof ins);
+    memset(&motion, 0, sizeof motion);
+    lim_env = LIM_T;
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    vage = 0;
+    rng_state = 0x1234567u;
     host_preset(&trk[0], ENGI_DRUM, 0);
 }
 
@@ -1297,11 +1309,13 @@ static void demo_seq(const char *dir, const char *name, const uint8_t (*ev)[3], 
  * render starts from the same state (the effects' tails, the noise) */
 static uint64_t seq_hash(const uint8_t (*ev)[3], uint32_t nev, uint32_t frames, int16_t kick, int16_t kit, int32_t *peak)
 {
-    uint64_t h = 1469598103934665603ull, r[2] = {0, 0};
+    uint64_t h = 1469598103934665603ull;
     uint32_t f, e = 0, off = 0, sixteenth = FS / 8u;
+    *peak = 0;
+#ifndef _WIN32
+    uint64_t r[2] = {0, 0};
     int fd[2], st;
     pid_t pid;
-    *peak = 0;
     if (pipe(fd) != 0 || (pid = fork()) < 0)
         return 0;
     if (pid) {
@@ -1314,6 +1328,7 @@ static uint64_t seq_hash(const uint8_t (*ev)[3], uint32_t nev, uint32_t frames, 
         return r[0];
     }
     close(fd[0]);
+#endif
     kit_fresh();
     trk[0].p[P_E6] = kick;
     trk[0].p[P_E0] = kit;
@@ -1332,10 +1347,14 @@ static uint64_t seq_hash(const uint8_t (*ev)[3], uint32_t nev, uint32_t frames, 
             *peak = abs(o[k]) > *peak ? abs(o[k]) : *peak;
         }
     }
+#ifndef _WIN32
     r[0] = h, r[1] = (uint64_t)*peak;
     if (write(fd[1], r, sizeof r) != (ssize_t)sizeof r)
         _exit(1);
     _exit(0);
+#else
+    return h;
+#endif
 }
 
 /* KIT 1..3 (HAND CYM H+CYM until 1.0.4) play 66 10 77: every note the same piece, the same lane names, a beat through

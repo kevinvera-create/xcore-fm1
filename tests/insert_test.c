@@ -13,8 +13,10 @@
 #define UI_TEST_NO_MAIN 1
 #include "ui_test.c"
 #include <math.h>
+#ifndef _WIN32
 #include <sys/wait.h>
 #include <unistd.h>
+#endif
 
 static int bad;
 static void ck(const char *what, int ok)
@@ -55,6 +57,18 @@ static void set_ins(track_t *t, int32_t ty, int32_t a, int32_t b, int32_t c, int
 }
 static void fresh(uint32_t pi)                       /* track 1 ANALOG preset pi, the INSERT at rest */
 {
+#ifdef _WIN32
+    ui_power_on();
+    memset(dly_buf, 0, sizeof dly_buf);
+    memset(cho_buf, 0, sizeof cho_buf);
+    memset(rev_comb, 0, sizeof rev_comb);
+    memset(rev_ap, 0, sizeof rev_ap);
+    memset(&fx, 0, sizeof fx);
+    lim_env = LIM_T;
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    vage = 0;
+    rng_state = 0x1234567u;
+#endif
     memset(ins, 0, sizeof ins);
     memset(&motion, 0, sizeof motion);
     song.playing = 0;
@@ -70,6 +84,7 @@ static int32_t ph_ty = -1, ph_a, ph_b, ph_c, ph_mix;
  * same state): the INSERT as ph_* says (ph_ty -1: the defaults) */
 static uint64_t phrase(void)
 {
+#ifndef _WIN32
     int fd[2];
     uint64_t h = 0;
     pid_t pid;
@@ -104,6 +119,25 @@ static uint64_t phrase(void)
     close(fd[0]);
     waitpid(pid, 0, 0);
     return h;
+#else
+    track_t *t = &trk[0];
+    fresh(preset_by_name(0, "SOFT PAD"));
+    t->p[P_VOICE] = V_POLY;
+    if (ph_ty >= 0)
+        set_ins(t, ph_ty, ph_a, ph_b, ph_c, ph_mix);
+    trk_note_on(t, 48, 100);
+    trk_note_on(t, 55, 70);
+    trk_note_on(t, 64, 120);
+    mixb(FS / 2u / CTL);
+    trk_note_on(t, 72, 90);
+    mixb(FS / 4u / CTL);
+    trk_note_off(t, 48);
+    trk_note_off(t, 55);
+    trk_note_off(t, 64);
+    trk_note_off(t, 72);
+    mixb(FS / CTL);
+    return hash;
+#endif
 }
 static void test_identity(void)
 {
@@ -453,6 +487,7 @@ static void test_filter(void)
 enum { SP_MONO, SP_UNI, SP_POLY, SP_KIT };
 static void side_energy(int c, int filt, double *lr)
 {
+#ifndef _WIN32
     int fd[2];
     pid_t pid;
     lr[0] = lr[1] = -1;
@@ -495,6 +530,36 @@ static void side_energy(int c, int filt, double *lr)
         lr[0] = lr[1] = -1;
     close(fd[0]);
     waitpid(pid, 0, 0);
+#else
+    track_t *t = &trk[0];
+    uint32_t b, i;
+    fresh(preset_by_name(0, "SAW LEAD"));
+    if (c == SP_KIT) {
+        host_preset(t, ENGI_DRUM, 0);
+        for (i = 0; i < 8u; i++)
+            t->p[P_LPAN0 + i] = 63;                 /* (every lane right) */
+    } else {
+        t->p[P_VOICE] = c == SP_MONO ? V_MONO : c == SP_POLY ? V_POLY : V_UNISON;
+        t->p[P_SPRD] = c == SP_MONO ? 0 : 127;
+        t->p[P_DETUNE] = 40;
+    }
+    t->p[P_CHOR] = t->p[P_DLY] = t->p[P_REV] = 0;
+    t->p[P_PAN] = 0;
+    set_ins(t, filt ? IT_FILTER : IT_OFF, 0, 0, 0, 127);
+    trk_note_on(t, c == SP_KIT ? 38 : 60, 100);
+    if (c == SP_POLY) {
+        trk_note_on(t, 63, 100);
+        trk_note_on(t, 67, 100);
+    }
+    lr[0] = lr[1] = 0;
+    for (b = 0; b < 6u * FS / 10u / CTL; b++) {
+        mix_block(out_buf, CTL);
+        for (i = 0; b * CTL >= FS / 10u && i < CTL; i++) {
+            lr[0] += (double)out_buf[2u * i] * out_buf[2u * i];
+            lr[1] += (double)out_buf[2u * i + 1u] * out_buf[2u * i + 1u];
+        }
+    }
+#endif
 }
 static void test_filter_sides(void)
 {

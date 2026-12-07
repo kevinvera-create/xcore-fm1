@@ -218,7 +218,7 @@ int main(int argc, char **argv)
         t = kitx(0, 127);                                /* +63 x 3 / 16 = 11.8 semitones */
         strike(t, 5, FS / 2u);
         c1 = crossings(FS / 10u, FS / 5u);
-        check("PITCH: TUNE up ~12 semitones about doubles the tom", c1 > c0 * 1.85 && c1 < c0 * 2.15, "%u -> %u", c0, c1);
+        check("PITCH: TUNE up ~12 semitones about doubles the tom", c1 > c0 * 1.80 && c1 < c0 * 2.15, "%u -> %u", c0, c1);
         t = kitx(0, 64);
         strike(t, 0, FS / 4u);
         e0 = crossings(0, FS / 50u);

@@ -309,7 +309,7 @@ static void demo_write(const char *dir, const char *name, uint32_t secs, void (*
 }
 
 /* a phrase per preset: (time in 1/8 s, note, length in 1/8 s, velocity); chords share a time */
-#define NPHRASE 11
+#define NPHRASE 13
 static const uint8_t PHRASE[NPHRASE][24][4] = {
     {{0, 84, 6, 110}, {6, 91, 6, 80}, {12, 96, 6, 100}, {20, 88, 8, 70}, {28, 79, 10, 110}, {29, 86, 10, 90},
      {30, 91, 10, 90}, {44, 84, 12, 120}},                                                  /* BELL TREE */
@@ -338,6 +338,8 @@ static const uint8_t PHRASE[NPHRASE][24][4] = {
      {16, 64, 8, 100}},                                                                     /* (Skiff) HARPSICHORD */
     {{0, 33, 3, 115}, {4, 40, 2, 90}, {6, 45, 2, 95}, {8, 36, 3, 110}, {12, 43, 2, 90}, {14, 48, 2, 95},
      {16, 31, 3, 115}, {20, 38, 2, 90}, {22, 43, 2, 95}, {24, 28, 6, 120}},                 /* (Skiff phase 9) UPRIGHT */
+    {{0, 60, 2, 120}, {2, 67, 2, 100}, {4, 72, 4, 115}, {8, 65, 2, 95}, {10, 72, 4, 110}}, /* (X-CORE) X-RESONTR */
+    {{0, 48, 16, 110}, {0, 60, 16, 90}, {16, 52, 16, 110}, {16, 64, 16, 95}},              /* (X-CORE) X-COIL */
 };
 static void play_preset(uint32_t f, uint32_t pi)
 {

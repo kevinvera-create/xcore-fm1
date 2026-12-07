@@ -52,16 +52,20 @@ static void xc_segments(int32_t x, int32_t y, int32_t w, int32_t ratio, int hot,
     int32_t n = (w - 1) / 4;
     int32_t lit = (n * (ratio > 1000 ? 1000 : ratio < 0 ? 0 : ratio) + 500) / 1000;
     int32_t k;
+    if (lit < 1 && ratio >= 0) lit = 1;
 
     for (k = 0; k < n; k++) {
         int32_t sx = x + k * 4;
         if (k < lit) {
-            /* illuminated segment with phosphor highlight */
-            cv_rect(sx, y, 3, 2, hot ? T_INK : col);
-            cv_rect(sx, y, 3, 1, hot ? T_TEXT : ux_mix(col, T_TEXT, 50));
+            /* illuminated segment with phosphor highlight on top line */
+            cv_rect(sx, y, 3, 1, hot ? T_TEXT : ux_mix(col, T_TEXT, 40));
         } else {
             /* dark LED slot */
-            cv_rect(sx, y, 3, 2, hot ? ux_mix(T_THEME, T_INK, 70) : ux_mix(T_SURF, T_LINE, 55));
+            cv_rect(sx, y, 3, 3, hot ? ux_mix(T_THEME, T_INK, 70) : ux_mix(T_SURF, T_LINE, 55));
+        }
+        if (k > 0 && sx < x + w) {
+            /* 1px dark separator notch between segments */
+            cv_rect(sx - 1, y, 1, 3, T_BG);
         }
     }
 }

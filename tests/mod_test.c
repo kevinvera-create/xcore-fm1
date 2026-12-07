@@ -87,6 +87,9 @@ static void fresh(uint32_t e, uint32_t pi)        /* the boot state (no FX tails
     memset(rev_ap, 0, sizeof rev_ap);
     memset(&fx, 0, sizeof fx);
     lim_env = LIM_T;
+    lc_l1 = lc_l2 = lc_r1 = lc_r2 = dc_l = dc_r = dce_l = dce_r = 0;
+    vage = 0;
+    rng_state = 0x1234567u;
     memset(trk, 0, sizeof trk);
     MOD_W_CLEAR();
     host_tracks_init();
@@ -119,6 +122,7 @@ static uint64_t phrase(void)
  * 0 no matrix, 1 slots that do nothing, 2 an active matrix. The child answers 0 when p[] was left changed */
 static uint64_t phrase_child(uint32_t k)
 {
+#ifndef _WIN32
     int fd[2];
     uint64_t h = 0;
     pid_t pid;
@@ -153,6 +157,27 @@ static uint64_t phrase_child(uint32_t k)
     close(fd[0]);
     waitpid(pid, 0, 0);
     return h;
+#else
+    int16_t keep[P_COUNT];
+    uint64_t h;
+    fresh(0, 0);
+    if (k == 1u) {
+        slot(&trk[0], 0, MS_LFO, MD_CUT, 0);
+        slot(&trk[0], 1, MS_OFF, MD_PAN, 40);
+        slot(&trk[0], 2, MS_VEL, MD_OFF, -30);
+    } else if (k == 2u) {
+        slot(&trk[0], 0, MS_LFO, MD_CUT, 40);
+        slot(&trk[0], 1, MS_MODW, MD_PAN, 63);
+        slot(&trk[0], 2, MS_LFO, MD_E1 + 4, -50);
+        slot(&trk[0], 3, MS_ENV, MD_REV, 30);
+        trk[0].mw = 100;
+    }
+    memcpy(keep, trk[0].p, sizeof keep);
+    h = phrase();
+    if (memcmp(keep, trk[0].p, sizeof keep) || MOD(&trk[0]).on)
+        h = 0;
+    return h;
+#endif
 }
 
 static void test_off(void)
