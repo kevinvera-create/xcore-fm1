@@ -64,7 +64,11 @@ static uint64_t render(const scen_t *sc, int dual, const char *mask)
     host_tracks_init();
     c1h_off = !dual;
     if (mask)
+#ifdef _WIN32
+        _putenv_s("C1_MASK", mask);
+#else
         setenv("C1_MASK", mask, 1);
+#endif
     for (k = 0; k < NPART; k++) {
         host_preset(&trk[k], sc->eng[k], sc->pre[k]);
         part_setup(&trk[k], k);

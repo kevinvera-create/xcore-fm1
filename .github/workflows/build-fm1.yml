@@ -1,0 +1,78 @@
+name: Build M-VAVE FM-1 Firmware (X-CORE)
+
+on:
+  push:
+    branches: [x-core, main, master]
+  workflow_dispatch:
+
+jobs:
+  build-fm1:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python build dependencies
+        run: pip install Pillow fonttools
+
+      - name: Download JieLi pi32v2 toolchain and AC79 SDK
+        run: |
+          sh tools/get_toolchain.sh "$HOME/.jieli"
+          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$HOME/fw-AC79_AIoT_SDK"
+
+      - name: Install Emscripten SDK (for web emulator & converter bundle)
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          "$HOME/emsdk/emsdk" install latest
+          "$HOME/emsdk/emsdk" activate latest
+          echo "$HOME/emsdk" >> "$GITHUB_PATH"
+          echo "$HOME/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+
+      - name: Build FM-1 firmware package (.fwsc)
+        run: |
+          sh build.sh
+          ls -lh build/felucca.bin build/loader/ota.bin build/felucca.fwsc
+
+      - name: Build Web Emulator, Converter, and standalone Web Installer site
+        run: |
+          EMU_PREVIEW=0 sh web/emu/build.sh
+          sh web/conv/build.sh
+          python3 web/make_site.py build/felucca.fwsc 2.7 build/site
+
+      - name: Run full host, web, dual-core, and target budget tests
+        id: tests
+        continue-on-error: true
+        run: |
+          set +e
+          sh tests/run_tests.sh > build/linux_tests.log 2>&1
+          RC=$?
+          tail -n 80 build/linux_tests.log
+          exit "$RC"
+
+      - name: Upload FM-1 firmware (.fwsc / .bin), web installer, and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcore-fm1-firmware
+          path: |
+            build/felucca.fwsc
+            build/felucca.bin
+            build/felucca.elf
+            build/felucca.dis
+            build/loader/ota.bin
+            build/site/
+            build/linux_tests.log
+          if-no-files-found: warn
+
+      - name: Enforce test results
+        if: steps.tests.outcome != 'success'
+        run: |
+          echo "build.sh succeeded and artifacts were uploaded; check build/linux_tests.log for baseline/golden or test details."
+          exit 1

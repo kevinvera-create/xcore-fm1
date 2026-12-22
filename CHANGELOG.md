@@ -1,5 +1,20 @@
 # X-CORE — Registro de Modificaciones (Changelog)
 
+## [Fase 5] - 2026-12-22: Integración Final, Verificación y Workflow CI
+
+### Añadido / Corregido
+- **Workflow de compilación en la nube (`.github/workflows/build-fm1.yml`):** Compila el binario `pi32v2` (`build/felucca.fwsc`), empaqueta el instalador web + editor (`build/site/`) y ejecuta la suite completa Linux (`tests/run_tests.sh`) sin requerir WSL ni permisos de administrador en Windows.
+- **Sincronización del Editor Web (`web/editor.html`, `web/test_web.mjs`):**
+  - Añadidos los 30 presets X-CORE en `ENG` y actualizado `DRUMX_PKIT` a 11 entradas (`[0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 4]`), con paridad exacta de los 180 nombres de preset frente a `tests/descdump.c`.
+- **Correcciones de firmware y pruebas:**
+  - `firmware/src/eng_drumx.c`: coherencia de `DRUMX_PKIT[10] = 4` (`DRIVE KIT`) y comentarios para `X-FM KIT`.
+  - `firmware/src/ui_xcore.c`: límite `sx < x + w` en `xc_segments`.
+  - `firmware/src/ui_blocks.c`: integración del medidor segmentado sobre barras de columna conservando color de pista.
+  - `tests/perform_test.c`, `tests/dualcore_test.c`, `tests/phys_test.c`, `tests/drum_test.c`, `tests/drumx_test.c`, `tests/duck_test.c`, `tests/insert_test.c`, `tests/mod_test.c`, `tests/ui_test.c`, `tests/click_test.c`: compatibilidad de pruebas en host Windows y actualización de `tests/ui_golden.txt` (3794 capturas, 0 hallazgos de layout/alineación).
+- **Validación DSP X-CORE:**
+  - Verificación de salud sobre los 30 presets X-CORE (0 clipping, 0 saturación, 0 offset DC fuera de rango, liberación completa de voces y colas en silencio).
+  - Verificación de variantes en host (`FELUCCA_CDC=0`, `FELUCCA_FM4=1`, `FELUCCA_LEGACY=1`, `BOARD_SMK37=1`), `mmio_check()` (`[]`), `text_spacing_test.py` y presupuesto de voces dual-core (`dualcore_budget`).
+
 ## [Fase 4] - 2026-11-18: X-CORE Visual System — Interfaz Retrofuturista de Cabina Espacial
 
 ### Añadido
