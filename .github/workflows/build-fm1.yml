@@ -8,6 +8,9 @@ on:
 jobs:
   build-fm1:
     runs-on: ubuntu-24.04
+    env:
+      FELUCCA_CAST: "0"
+      FELUCCA_SIZE: "1"
 
     steps:
       - name: Checkout repository
